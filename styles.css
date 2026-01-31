@@ -424,8 +424,6 @@ header::after {
     height: 300px;
     object-fit: contain;
     /* Agar gambar tidak terpotong */
-    background: #f0f0f0;
-    /* Background untuk area kosong */
     transition: var(--transition-smooth);
     cursor: pointer;
 }
