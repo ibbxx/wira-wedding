@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wedding of Wira & Nurul</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <!-- Supabase JS SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Toast Notification -->
+    <div class="toast-overlay" id="toastOverlay"></div>
+    <div class="toast-notification" id="toastNotification">
+        <div class="toast-icon"><i class="fas fa-check-circle"></i></div>
+        <h3 class="toast-title">Terima Kasih!</h3>
+        <p class="toast-message">Konfirmasi kehadiran dan ucapan Anda telah berhasil dikirim. Kami sangat menghargai doa
+            dan restu Anda.</p>
+        <button class="btn" onclick="closeToast()">Tutup</button>
+    </div>
+
+    <!-- Cover Depan -->
+    <div id="cover">
+        <h2>The Wedding Of</h2>
+        <div class="couple-name">Wira & Nurul</div>
+        <p>Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
+        <div style="margin: 15px 0; font-weight: bold; font-size: 1.2rem;">Tamu Undangan</div>
+        <button class="btn" onclick="openInvitation()">
+            <i class="fas fa-envelope-open"></i> Buka Undangan
+        </button>
+    </div>
+
+    <!-- Musik Kontrol -->
+    <div class="music-control" id="musicControl" onclick="toggleMusic()">
+        <i class="fas fa-music" id="musicIcon"></i>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="Banda_Neira_-_Sampai_Jadi_Debu_-_Peaceful_Piano_128k.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- Header -->
+    <header>
+        <div class="container hero-content fade-in">
+            <div class="script-font">The Wedding of</div>
+            <h1>Wira & Nurul</h1>
+            <p style="margin-top: 10px;">4 Februari 2026</p>
+        </div>
+    </header>
+
+    <!-- Ayat Suci -->
+    <section class="section-padding ayat-section">
+        <div class="container fade-in">
+            <i class="fas fa-quran fa-2x" style="margin-bottom: 20px;"></i>
+            <p class="ayat-text">
+                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu
+                sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih
+                dan sayang."
+            </p>
+            <p style="margin-top: 15px; font-weight: bold;">(QS. Ar-Rum: 21)</p>
+        </div>
+    </section>
+
+    <!-- Mempelai -->
+    <section class="section-padding" id="mempelai">
+        <div class="container fade-in">
+            <div class="script-font">Mempelai</div>
+            <h2>Pasangan Berbahagia</h2>
+            <p>Dengan memohon Rahmat dan Ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+            </p>
+
+            <div class="couple-wrapper">
+                <!-- Pria -->
+                <div class="couple-card">
+                    <div class="couple-name-detail">Rezky Wira Utama, S.Tr.T</div>
+                    <div class="parents">Putra dari Bpk. Amirullah & Ibu Rosmini</div>
+                </div>
+
+                <div class="separator">&</div>
+
+                <!-- Wanita -->
+                <div class="couple-card">
+                    <div class="couple-name-detail">Nurul Yusra Diyah, S.Tr.T</div>
+                    <div class="parents">Putri dari Bpk. & Ibu</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Acara -->
+    <section class="section-padding" style="background-color: #f9f9f9;">
+        <div class="container fade-in">
+            <div class="script-font">Jadwal Acara</div>
+            <h2>Rangkaian Acara</h2>
+
+            <div style="margin-top: 40px;">
+                <div class="event-card">
+                    <h3 class="event-title">Akad Nikah</h3>
+                    <div class="event-date"><i class="far fa-calendar-alt"></i> 4 Februari 2026</div>
+                    <div class="event-time"><i class="far fa-clock"></i> Pukul 10.00 WITA - Selesai</div>
+                    <p style="margin-top: 10px;"><i class="fas fa-map-marker-alt"></i> TELKOMAS</p>
+                </div>
+
+                <div class="event-card">
+                    <h3 class="event-title">Resepsi Pernikahan</h3>
+                    <div class="event-date"><i class="far fa-calendar-alt"></i> 4 Februari 2026</div>
+                    <div class="event-time"><i class="far fa-clock"></i> Pukul 11.00 - 14.00 WITA</div>
+                    <p style="margin-top: 10px;"><i class="fas fa-map-marker-alt"></i> TELKOMAS</p>
+
+                    <div class="map-container">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.059871628286!2d106.8902363147693!3d-6.255843995471891!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f32f6904691b%3A0x6d9f64c67623916!2sSasana%20Kriya!5e0!3m2!1sid!2sid!4v1645512345678!5m2!1sid!2sid"
+                            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                    <a href="https://goo.gl/maps/example" target="_blank" class="btn">
+                        <i class="fas fa-location-arrow"></i> Petunjuk Arah
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="section-padding countdown-wrapper">
+        <div class="container fade-in">
+            <h2>Menuju Hari Bahagia</h2>
+            <div id="countdown">
+                <div class="time-box">
+                    <span class="time-val" id="days">00</span>
+                    <span class="time-label">Hari</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="hours">00</span>
+                    <span class="time-label">Jam</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="minutes">00</span>
+                    <span class="time-label">Menit</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-val" id="seconds">00</span>
+                    <span class="time-label">Detik</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section class="section-padding">
+        <div class="container fade-in">
+            <div class="script-font">Momen Kami</div>
+            <h2>Galeri Foto</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="1.jpeg" alt="Foto 1">
+                </div>
+                <div class="gallery-item">
+                    <img src="2.jpeg" alt="Foto 2">
+                </div>
+                <div class="gallery-item">
+                    <img src="3.jpeg" alt="Foto 3">
+                </div>
+                <div class="gallery-item">
+                    <img src="4.jpeg" alt="Foto 4">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amplop Digital -->
+    <section class="section-padding" style="background-color: #f9f9f9;">
+        <div class="container fade-in">
+            <div class="script-font">Tanda Kasih</div>
+            <h2>Amplop Digital</h2>
+            <p>Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda
+                kasih Anda, Anda dapat memberi kado secara cashless.</p>
+
+            <div class="bank-card">
+                <div class="bank-logo">BCA</div>
+                <div style="text-align: left;">
+                    <div style="font-size: 0.9rem;">No. Rekening</div>
+                    <div style="font-weight: bold; font-size: 1.2rem; letter-spacing: 1px;">1234567890</div>
+                    <div style="font-size: 0.9rem;">a.n Rezky Wira Utama</div>
+                </div>
+                <button onclick="copyToClipboard('1234567890')"
+                    style="margin-left: auto; background: none; border: none; cursor: pointer; color: var(--primary-color);">
+                    <i class="far fa-copy"></i>
+                </button>
+            </div>
+
+            <div class="bank-card">
+                <div class="bank-logo">BRI</div>
+                <div style="text-align: left;">
+                    <div style="font-size: 0.9rem;">No. Rekening</div>
+                    <div style="font-weight: bold; font-size: 1.2rem; letter-spacing: 1px;">0987654321</div>
+                    <div style="font-size: 0.9rem;">a.n Nurul Yusra Diyah</div>
+                </div>
+                <button onclick="copyToClipboard('0987654321')"
+                    style="margin-left: auto; background: none; border: none; cursor: pointer; color: var(--primary-color);">
+                    <i class="far fa-copy"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RSVP & Ucapan -->
+    <section class="section-padding">
+        <div class="container fade-in">
+            <div class="script-font">Konfirmasi</div>
+            <h2>RSVP & Ucapan</h2>
+            <p style="margin-bottom: 30px;">Mohon konfirmasi kehadiran Anda dan berikan ucapan doa untuk kami.</p>
+
+            <div class="rsvp-form">
+                <form id="rsvpForm" onsubmit="submitRSVP(event)">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="guestName" class="form-control" placeholder="Masukkan nama Anda"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Konfirmasi Kehadiran</label>
+                        <select id="attendance" class="form-control">
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                            <option value="Ragu-ragu">Masih Ragu</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ucapan & Doa</label>
+                        <textarea id="message" class="form-control" rows="4" placeholder="Tuliskan ucapan dan doa..."
+                            required></textarea>
+                    </div>
+                    <button type="submit" class="btn" style="width: 100%;">Kirim Konfirmasi</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protokol Kesehatan -->
+    <section class="section-padding" style="background: var(--primary-color); color: white;">
+        <div class="container fade-in">
+            <h3>Protokol Kesehatan</h3>
+            <p style="margin-bottom: 20px;">Tanpa mengurangi rasa hormat, demi kenyamanan bersama, kami mohon agar para
+                tamu undangan tetap mematuhi protokol kesehatan.</p>
+            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
+                <div><i class="fas fa-mask fa-2x"></i><br>Pakai Masker</div>
+                <div><i class="fas fa-hands-wash fa-2x"></i><br>Cuci Tangan</div>
+                <div><i class="fas fa-people-arrows fa-2x"></i><br>Jaga Jarak</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="script-font" style="font-size: 2rem; color: white;">Wira & Nurul</div>
+            <p>Terima kasih atas doa dan restu Anda.</p>
+            <br>
+            <p style="font-size: 0.8rem; opacity: 0.7;">&copy; 2026 Wedding Invitation. Made with <i
+                    class="fas fa-heart"></i></p>
+        </div>
+    </footer>
+
+    <!-- Application Script -->
+    <script src="app.js"></script>
+</body>
+
+</html>
